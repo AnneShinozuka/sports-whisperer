@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../services/auth_service.dart';
 import 'register_screen.dart';
 import 'forgot_password_screen.dart';
+import 'homepage.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -22,7 +23,11 @@ class _LoginScreenState extends State<LoginScreen> {
       await _auth.signIn(_emailCtrl.text.trim(), _passCtrl.text.trim());
       // On success: push to home or replace
       // Navigator.pushReplacement(...);
-      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Logged in')));
+      Navigator.pushReplacement(
+  context,
+  MaterialPageRoute(builder: (_) => const HomePage()),
+);
+
     } on Exception catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text('Error: $e')));
     } finally {
